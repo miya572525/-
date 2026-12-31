@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>連打しろ。さもなくば棒。</title>
+<style>
+:root{--gold:#ffe9a0;--ink:#21172e}
+*{box-sizing:border-box} body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:radial-gradient(circle at 50% 15%,#553a83,#17132e 65%,#090817);overflow-x:hidden}
+main{width:min(920px,100%);margin:auto;padding:18px 16px 28px;text-align:center}
+h1{font-size:clamp(25px,5vw,44px);line-height:1.2;margin:8px 0 5px;text-shadow:0 3px 0 #5c2b84,0 0 22px #ffb9ff;letter-spacing:.04em}
+.sub{color:#e9d9ff;font-size:13px;margin-bottom:15px}
+.panel{position:relative;border:3px solid #ffe6a0;border-radius:23px;padding:15px;background:linear-gradient(145deg,#34234e,#17142d 70%);box-shadow:0 0 0 4px #8b5bba,0 0 28px #d77aff88,inset 0 0 22px #fff2}
+.label{font-weight:900;letter-spacing:.12em;color:#fff1a9;text-shadow:0 2px 5px #ff7a00}
+.meter-wrap{margin:10px auto 4px;padding:8px;border-radius:18px;background:linear-gradient(135deg,#fff3b5,#d89b3c,#fff4bf,#9b5d20);box-shadow:0 0 16px #ffdc70, inset 0 1px 5px #fff}
+.meter{height:31px;border-radius:11px;overflow:hidden;background:#170e29;border:2px solid #fff4c7;position:relative}
+.fill{height:100%;width:0%;border-radius:8px;background:linear-gradient(90deg,#ff3030,#ff9b22,#fff12d,#3cff71,#28caff,#8d4bff,#ff4dc4);background-size:220% 100%;animation:rainbow 1.2s linear infinite;box-shadow:0 0 20px #fff;transition:width .08s}
+@keyframes rainbow{to{background-position:220% 0}}
+.percent{font-size:clamp(30px,7vw,48px);font-weight:1000;color:#fff;text-shadow:0 0 8px #ff7df2,0 3px #8c36bd;margin:0}
+.stage{min-height:265px;margin:14px 0 10px;border-radius:18px;background:radial-gradient(ellipse at 50% 75%,#f9dfff33,transparent 50%),linear-gradient(#201b3d,#31234a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #a87bc9}
+.stage:before,.stage:after{content:"✦　✧　✦　✧　✦";position:absolute;color:#ffe68b;opacity:.7;letter-spacing:14px;animation:float 5s linear infinite;top:16px;left:-30%;width:160%;font-size:20px}
+.stage:after{top:auto;bottom:14px;animation-direction:reverse;color:#ff9be8}
+@keyframes float{to{transform:translateX(20%)}}
+#person{width:180px;height:220px;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 0 13px #f6baff);transition:transform .12s}
+#person:active{transform:scale(.94)}
+#person svg{width:100%;height:100%;overflow:visible}
+.hint{font-size:14px;color:#f5e8ff;margin:6px 0 12px}
+button{border:0;border-radius:999px;padding:15px 28px;font-size:18px;font-weight:950;color:#352044;background:linear-gradient(#fff4a7,#ffb82e 55%,#ff7b28);box-shadow:0 5px 0 #a74720,0 0 20px #ffcf5d;cursor:pointer;touch-action:manipulation}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #a74720}
+#tap{color:#b00018;font-family:"Yuji Syuku","Hiragino Mincho ProN","Yu Mincho",serif;font-weight:1000;font-size:27px;letter-spacing:.22em;text-shadow:1px 1px 0 #ffd7a0,2px 2px 0 #7d1020;min-width:190px}
+.small{font-size:11px;color:#cbb9df;margin-top:12px}
+#toast{min-height:25px;font-weight:900;color:#fff5a5;text-shadow:0 0 10px #ff77e9}
+#ending{display:none;position:fixed;inset:0;z-index:5;background:#120d24f5;align-items:center;justify-content:center;padding:18px}
+.endcard{width:min(680px,100%);background:linear-gradient(145deg,#fff0fa,#d9c3ff 45%,#fff0c8);color:#382044;border:5px ridge #ffdb78;border-radius:22px;padding:12px;box-shadow:0 0 50px #ff9ff7;text-align:center}
+.scene{height:clamp(250px,48vh,410px);border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(#f6b8d4,#ffe9c7 58%,#b4a1d9)}
+.scene:before{content:"✧　♡　✧　♡　✧";position:absolute;top:20px;left:0;right:0;font-size:25px;color:#fff;text-shadow:0 2px 8px #ff67ad}
+.scene svg{height:85%;width:100%;position:absolute;bottom:0;left:0}
+.endtag{font-size:12px;font-weight:900;letter-spacing:.15em;color:#8b4a9d;margin:9px}
+.quote{font-size:clamp(20px,4vw,29px);font-weight:1000;margin:8px 4px 12px}
+#again{font-size:15px;padding:11px 23px;margin-bottom:5px}
+.flash{animation:flash .55s ease-in-out 3}
+@keyframes flash{50%{filter:brightness(2.4) saturate(2)}}
+@media(min-width:700px){.stage{min-height:310px}#person{width:205px;height:250px}}
+</style>
+</head>
+<body>
+<main>
+<h1>連打しろ。さもなくば棒。</h1>
+<div class="sub">〜その指先に、無駄な奇跡を。〜</div>
+<section class="panel">
+<div class="label">美形降臨確率変動システム</div>
+<div class="meter-wrap"><div class="meter"><div class="fill" id="fill"></div></div></div>
+<div class="percent" id="percent">0%</div>
+<div id="toast">まだただの棒です。</div>
+<div class="stage" id="stage">
+<div id="person" role="button" aria-label="棒人間を連打">
+<svg viewBox="0 0 180 220" aria-hidden="true">
+<circle cx="90" cy="42" r="23" fill="none" stroke="white" stroke-width="7"/>
+<path d="M90 66 L90 143 M90 85 L48 119 M90 85 L132 119 M90 143 L57 196 M90 143 L123 196" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/>
+<circle cx="82" cy="40" r="2.5" fill="white"/><circle cx="98" cy="40" r="2.5" fill="white"/>
+<path d="M84 51 Q90 48 96 51" fill="none" stroke="white" stroke-width="2"/>
+</svg>
+</div>
+</div>
+<div class="hint">棒人間をタップ！ 連打！ とにかく連打！！</div>
+<button id="tap">連打</button>
+<div class="small">※容姿の変化に科学的根拠はありません。</div>
+</section>
+</main>
+<div id="ending">
+<div class="endcard">
+<div class="scene" id="scene"></div>
+<div class="endtag">— SPECIAL VISUAL / TRUE BEAUTY END —</div>
+<div class="quote" id="quote"></div>
+<button id="again">もう一度、棒から。</button>
+</div>
+</div>
+<script>
+const fill=document.getElementById('fill'),percent=document.getElementById('percent'),toast=document.getElementById('toast'),person=document.getElementById('person'),tap=document.getElementById('tap'),ending=document.getElementById('ending'),stage=document.getElementById('stage');
+let value=0,done=false,audio;
+const lines=[
+'君って、冷蔵庫のプリンに名前書くタイプ？',
+'ちなみに私、エレベーターの閉ボタンは2回押す派。',
+'君の好きな四字熟語は？ 私は「焼肉定食」。',
+'実は、靴下を左右違うまま出かけたことがある。',
+'傘を持って出た日に限って、雨が降らないよね。',
+'君って、Wi-Fiの電波が弱いと人格変わる？'
+];
+function beep(freq=880,dur=.09,type='sine',vol=.045){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.value=vol;o.connect(g);g.connect(audio.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.stop(audio.currentTime+dur)}catch(e){}}
+function stick(){return `<svg viewBox="0 0 180 220"><circle cx="90" cy="42" r="23" fill="none" stroke="white" stroke-width="7"/><path d="M90 66 L90 143 M90 85 L48 119 M90 85 L132 119 M90 143 L57 196 M90 143 L123 196" fill="none" stroke="white" stroke-width="8" stroke-linecap="round"/><circle cx="82" cy="40" r="2.5" fill="white"/><circle cx="98" cy="40" r="2.5" fill="white"/><path d="M84 51 Q90 48 96 51" fill="none" stroke="white" stroke-width="2"/></svg>`}
+function handsome(){return `<svg viewBox="0 0 300 330"><path d="M90 320 Q95 235 150 230 Q205 235 210 320" fill="#29365e" stroke="#fff" stroke-width="4"/><path d="M117 237 L150 278 L183 237" fill="#fff"/><path d="M108 115 Q100 40 150 38 Q215 42 194 145 L183 205 Q150 245 118 202Z" fill="#33243c"/><ellipse cx="150" cy="145" rx="53" ry="70" fill="#f4c9ad"/><path d="M98 125 Q92 40 151 38 Q212 39 201 124 Q177 92 143 94 Q119 93 98 125" fill="#33243c"/><path d="M119 145h15 M166 145h15" stroke="#4b2945" stroke-width="5" stroke-linecap="round"/><path d="M143 178 Q150 184 158 178" fill="none" stroke="#b35b6b" stroke-width="3" stroke-linecap="round"/><path d="M150 150l-4 13 8 1" fill="none" stroke="#c1847d" stroke-width="2"/><path d="M132 220 L150 245 L168 220" fill="#fff"/></svg>`}
+function beautiful(){return `<svg viewBox="0 0 300 330"><path d="M72 320 Q83 235 150 230 Q217 235 228 320" fill="#8a477f" stroke="#fff" stroke-width="4"/><path d="M117 237 L150 278 L183 237" fill="#fff0fa"/><path d="M96 135 Q70 38 150 35 Q236 40 205 150 L216 235 Q180 262 150 230 Q112 260 84 235Z" fill="#5a345b"/><ellipse cx="150" cy="145" rx="51" ry="68" fill="#f7d1bf"/><path d="M100 122 Q95 45 150 42 Q208 42 202 126 Q179 91 150 96 Q123 91 100 122" fill="#5a345b"/><path d="M120 145 Q128 139 137 145 M164 145 Q173 139 181 145" fill="none" stroke="#61375c" stroke-width="4" stroke-linecap="round"/><path d="M140 177 Q150 188 160 177" fill="none" stroke="#c45b7d" stroke-width="3" stroke-linecap="round"/><path d="M150 150l-4 13 8 1" fill="none" stroke="#d69b91" stroke-width="2"/><path d="M150 222 Q130 238 112 222 M150 222 Q170 238 188 222" fill="none" stroke="#f8c8df" stroke-width="3"/></svg>`}
+function finish(){done=true;let isMan=Math.random()<.5;person.innerHTML=isMan?handsome():beautiful();person.style.transform='scale(1.15)';stage.classList.add('flash');toast.textContent='キュイーーーーーーン！！！';beep(660,.12,'sawtooth');setTimeout(()=>beep(990,.15,'sawtooth'),130);setTimeout(()=>beep(1320,.3,'sawtooth'),280);setTimeout(()=>{ending.style.display='flex';document.getElementById('scene').innerHTML=(isMan?handsome():beautiful());document.getElementById('quote').textContent=lines[Math.floor(Math.random()*lines.length)];},850)}
+function add(){if(done)return;value=Math.min(100,value+2.5+Math.random()*1.5);fill.style.width=value+'%';percent.textContent=Math.floor(value)+'%';if(value>65)toast.textContent='激アツ！！ 何かが起きそう！！';else if(value>30)toast.textContent='おや……棒の様子が……？';beep(280+value*7,.045,'triangle',.025);if(value>=100)finish()}
+tap.addEventListener('click',add);person.addEventListener('click',add);
+document.getElementById('again').addEventListener('click',()=>{value=0;done=false;fill.style.width='0%';percent.textContent='0%';toast.textContent='まだただの棒です。';person.innerHTML=stick();person.style.transform='';stage.classList.remove('flash');ending.style.display='none'});
+</script>
+</body></html>
